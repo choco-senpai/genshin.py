@@ -186,7 +186,6 @@ class ArchonQuestProgress(APIModel):
     mainlines_finished: bool = Aliased("is_finish_all_mainline")
     archon_quest_unlocked: bool = Aliased("is_open_archon_quest")
     interchapters_finished: bool = Aliased("is_finish_all_interchapter")
-    wiki_url: str = ""
 
 
 class Notes(APIModel):
@@ -214,7 +213,6 @@ class Notes(APIModel):
 
     archon_quest_progress: ArchonQuestProgress
     week_active_progress: typing.Optional[WeekActiveProgress] = None
-    calendar_url: str = ""
 
     @pydantic.field_validator("remaining_resin_recovery_time", "remaining_realm_currency_recovery_time", mode="before")
     def __process_timedelta(cls, v: str) -> datetime.timedelta:

@@ -9,16 +9,8 @@ import pydantic
 
 from genshin.models.model import Aliased, APIModel, prevent_enum_error
 
-__all__ = (
-    "BatteryCharge",
-    "BountyCommission",
-    "VideoStoreSale",
-    "VideoStoreState",
-    "ZZZEngagement",
-    "ZZZMemberCard",
-    "ZZZNotes",
-    "ZZZTempleRunning",
-)
+__all__ = ("BatteryCharge", "VideoStoreState", "ZZZEngagement", "ZZZMemberCard", "ZZZNotes", "ZZZTempleRunning")
+
 logger: logging.Logger = logging.getLogger(__name__)
 
 
@@ -177,7 +169,6 @@ class BountyCommission(APIModel):
     total: int
     refresh_time: datetime.timedelta
     unlock: typing.Optional[bool] = None
-    hide: typing.Optional[bool] = None
 
     @property
     def completed(self) -> bool:
@@ -211,7 +202,6 @@ class WeeklyTask(APIModel):
     cur_point: int
     max_point: int
     refresh_time: datetime.timedelta
-    unlock: typing.Optional[bool] = None
 
     @property
     def completed(self) -> bool:
@@ -222,12 +212,6 @@ class WeeklyTask(APIModel):
     def reset_datetime(self) -> datetime.datetime:
         """The datetime when the weekly tasks will be reset."""
         return datetime.datetime.now().astimezone() + self.refresh_time
-
-
-class VideoStoreSale(APIModel):
-    """Raw video store sale payload."""
-
-    sale_state: typing.Union[VideoStoreState, str]
 
 
 class ZZZNotes(APIModel):
@@ -242,10 +226,7 @@ class ZZZNotes(APIModel):
     card_sign: ZZZCardSignState
     member_card: ZZZMemberCard
     temple_running: ZZZTempleRunning
-    bounty_commission: typing.Optional[BountyCommission] = None
     abyss_refresh: typing.Optional[int] = None
-    cafe_state: typing.Optional[str] = None
-    vhs_sale: typing.Optional[VideoStoreSale] = None
 
     @pydantic.field_validator("scratch_card_completed", mode="before")
     @classmethod

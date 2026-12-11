@@ -6,7 +6,7 @@ import typing
 
 import pydantic
 
-from genshin.models.model import Aliased, APIModel, Unique
+from genshin.models.model import APIModel, Unique
 from genshin.utility import deprecation
 
 from . import constants
@@ -129,12 +129,6 @@ class BaseCharacter(APIModel, Unique):
     element: str
     rarity: int
     icon: str
-
-    # HoYoLAB CDN URLs when present on the payload. Upstream's `image`/`side_icon`
-    # properties (Enka/Ambr computed art) stay untouched below.
-    hoyolab_image: typing.Optional[str] = Aliased("image", default=None)
-    hoyolab_side_icon: typing.Optional[str] = Aliased("side_icon", default=None)
-    card_image: typing.Optional[str] = None
 
     collab: bool = False
 

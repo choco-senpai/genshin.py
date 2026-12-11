@@ -102,7 +102,6 @@ class Constellation(APIModel, Unique):
     activated: bool = Aliased("is_actived")
 
     # Hexenzirkel / witch enhancement hooks
-    can_enhanced: bool = False
     is_enhanced: bool = False
     enhanced_effect: str = ""
 
@@ -158,8 +157,6 @@ class DetailCharacterWeapon(CharacterWeapon):
     main_stat: PropertyValue = Aliased("main_property")
     sub_stat: typing.Optional[PropertyValue] = Aliased("sub_property")
     ascension: int = Aliased("promote_level")
-    desc: str = ""
-    type_name: str = ""
 
 
 class ArtifactProperty(APIModel):
@@ -197,13 +194,6 @@ class CharacterSkill(APIModel):
     icon: str
     is_unlocked: bool = Aliased("is_unlock")
 
-    # Hexenzirkel / witch enhancement hooks
-    can_enhanced: bool = False
-    is_enhanced: bool = False
-    enhanced_desc: str = ""
-    before_enhanced_skill_attr_index: typing.Sequence[int] = ()
-    after_enhanced_skill_attr_index: typing.Sequence[int] = ()
-
 
 class RecommendRelicProperties(APIModel):
     """HoYo recommended main/sub stats for artifacts."""
@@ -218,8 +208,6 @@ class RecommendRelicProperty(APIModel):
     """Recommended relic property block from character/detail."""
 
     recommend_properties: RecommendRelicProperties = pydantic.Field(default_factory=RecommendRelicProperties)
-    custom_properties: typing.Optional[typing.Any] = None
-    has_set_recommend_prop: bool = False
 
 
 class GenshinDetailCharacter(PartialCharacter):

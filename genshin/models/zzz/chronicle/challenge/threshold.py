@@ -4,9 +4,9 @@ import typing
 
 import pydantic
 
-from genshin.models.model import Aliased, APIModel, DateTime
+from genshin.models.model import Aliased, APIModel
 from genshin.models.starrail.chronicle.base import PartialTime
-from genshin.models.zzz.character import ZZZElementType, ZZZSpecialty
+from genshin.models.zzz.character import ZZZElementType
 
 __all__ = (
     "ThresholdSimulation",
@@ -33,9 +33,6 @@ class ThresholdSimulationInfo(APIModel):
     ending_background: str = Aliased("ending_record_bg_pic")
     total_score: int
     rank_percent: str
-    max_score: typing.Optional[int] = None
-    start_time: typing.Optional[DateTime] = None
-    ending_record_id: typing.Optional[int] = None
 
     @pydantic.field_validator("rank_percent", mode="before")
     def __parse_rank_percent(cls, value: int) -> str:
@@ -52,7 +49,6 @@ class ThresholdSimulationCharacter(APIModel):
     mindscape: int = Aliased("rank")
     icon: str = Aliased("role_square_url")
     sub_element_type: int = 0
-    avatar_profession: typing.Optional[typing.Union[int, ZZZSpecialty]] = None
 
 
 class ThresholdSimulationBangboo(APIModel):
