@@ -137,9 +137,7 @@ class DailyTasks(APIModel):
     stored_attendance: float
     stored_attendance_refresh_countdown: typing.Optional[datetime.timedelta] = pydantic.Field(
         default=None,
-        validation_alias=pydantic.AliasChoices(
-            "stored_attendance_refresh_countdown", "attendance_refresh_time"
-        ),
+        validation_alias=pydantic.AliasChoices("stored_attendance_refresh_countdown", "attendance_refresh_time"),
         serialization_alias="stored_attendance_refresh_countdown",
     )
 

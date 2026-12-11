@@ -42,6 +42,7 @@ __all__ = (
     "StarRailSimpleCharacter",
 )
 
+
 class StarRailPath(enum.IntEnum):
     """StarRail character path."""
 
